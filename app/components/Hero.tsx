@@ -8,6 +8,7 @@ type HeroProps = {
   buttonText: string;
   imageSrc: string;
   imageAlt: string;
+  imagePosition?: string;
   badge: ReactNode;
 };
 
@@ -18,6 +19,7 @@ export default function Hero({
   buttonText,
   imageSrc,
   imageAlt,
+  imagePosition = "object-top-right",
   badge,
 }: HeroProps) {
   return (
@@ -65,7 +67,7 @@ export default function Hero({
               src={imageSrc}
               width={1500}
               height={1500}
-              className="w-full h-70 sm:h-90 lg:h-130 object-cover rounded-2xl sm:rounded-4xl lg:rounded-[56px] bg-gray-50 shadow-sm"
+              className={`w-full h-70 sm:h-90 lg:h-130 object-cover ${imagePosition} rounded-2xl sm:rounded-4xl lg:rounded-[56px] bg-gray-50 shadow-sm`}
               priority
             />
 

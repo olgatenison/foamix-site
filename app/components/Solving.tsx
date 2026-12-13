@@ -1,68 +1,21 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 
-const posts = [
-  {
-    id: 1,
-    title:
-      "Будинок швидко втрачає тепло, взимку холодно, а витрати на газ чи електроенергію постійно ростуть.",
-    href: "#",
-    description:
-      "Утеплення пінополіуретаном (ППУ) зменшує тепловтрати до 70%, створюючи безшовний теплоізоляційний шар і значну економію на опаленні.",
-    imageUrl: "/close-up-man-using-rotary-switch.jpg",
-    date: "Великі рахунки за опалення",
-  },
-  {
-    id: 2,
-    title:
-      "Влітку в будинку спекотно, кондиціонери працюють постійно й споживають багато електроенергії.",
-    href: "#",
-    description:
-      "ППУ ефективно захищає будівлю від перегріву, підтримує комфортну температуру та знижує витрати на охолодження.",
-    imageUrl: "/woman-with-heat-holding-large-thermometer.jpg",
-    date: "Перегрів приміщень влітку",
-  },
-  {
-    id: 3,
-    title:
-      "Стіни «плачуть», з'являється пліснява, неприємний запах і шкода для здоров'я.",
-    href: "#",
-    description:
-      "Пінополіуретан не вбирає вологу, герметизує поверхні та запобігає утворенню конденсату й грибка.",
-    imageUrl: "/Condensation-image-1024x683.jpeg",
-    date: "Волога, грибок і пліснява",
-  },
-  {
-    id: 4,
-    title:
-      "Мінеральна вата осідає, пінопласт кришиться, утеплення потребує заміни через кілька років.",
-    href: "#",
-    description:
-      "ППУ служить 30–50 років, не деформується та не втрачає своїх теплоізоляційних властивостей.",
-    imageUrl: "/18.png",
-    date: "Часті ремонти та зношене утеплення",
-  },
-  {
-    id: 5,
-    title:
-      "Через стики, щілини та нерівності утеплення тепло виходить назовні.",
-    href: "#",
-    description:
-      "Напилення ППУ повністю закриває всі щілини, усуває містки холоду та забезпечує максимальну герметичність.",
-    imageUrl: "/2333.jpg",
-    date: "Містки холоду та протяги",
-  },
-  {
-    id: 6,
-    title: "Традиційне утеплення займає багато часу та потребує демонтажу.",
-    href: "#",
-    description:
-      "Утеплення ППУ виконується за 1 день без зайвих робіт і підходить для житлових, комерційних та промислових об'єктів.",
-    imageUrl: "/11.png",
-    date: "Довгий та складний монтаж",
-  },
-];
+type Post = {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  date: string;
+};
 
-type Post = (typeof posts)[number];
+type SolvingProps = {
+  posts: Post[];
+  description: string;
+  ctaTitle: ReactNode;
+  ctaDescription: string;
+  buttonText: string;
+};
 
 function ProblemCard({
   post,
@@ -110,20 +63,68 @@ function ProblemCard({
   );
 }
 
-export default function Solving() {
+// ==========================================
+// CTA
+// ==========================================
+
+function SolvingCTA({
+  title,
+  description,
+  buttonText,
+}: {
+  title: ReactNode;
+  description: string;
+  buttonText: string;
+}) {
+  return (
+    <article className="relative flex h-full flex-col items-end justify-end px-2 py-6 text-right lg:px-8 lg:py-12">
+      <p className="text-2xl font-semibold tracking-tight text-gray-900">
+        {title}
+      </p>
+
+      <a
+        href="#contact"
+        className="mt-6 inline-flex items-center justify-center rounded-full bg-(--blue) px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+      >
+        {buttonText}
+      </a>
+
+      <p className="mt-6 max-w-full text-base leading-6 text-gray-500 md:max-w-sm">
+        {description}
+      </p>
+    </article>
+  );
+}
+
+// ==========================================
+// MAIN COMPONENT
+// ==========================================
+
+export default function Solving({
+  posts,
+  description,
+  ctaTitle,
+  ctaDescription,
+  buttonText,
+}: SolvingProps) {
   const [featured, ...rest] = posts;
+
+  if (!featured) return null;
 
   return (
     <section className="py-10 md:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* SECTION TITLE */}
+
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="max-w-2xl text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl lg:pl-8 lg:text-6xl">
             Які проблеми вирішує утеплення пінополіуретаном
           </h2>
-          <p className="mt-2 text-lg/8 text-gray-600">
-            6 найчастіших причин, чому в будинку некомфортно і ростуть витрати.
-          </p>
+
+          <p className="mt-2 text-lg/8 text-gray-600">{description}</p>
         </div>
+
+        {/* MOBILE */}
 
         <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:hidden">
           <ProblemCard post={featured} priority />
@@ -132,28 +133,18 @@ export default function Solving() {
             <ProblemCard key={post.id} post={post} />
           ))}
 
-          <article className="relative flex h-full flex-col items-end justify-end px-2 py-6 text-right">
-            <p className="text-2xl font-semibold tracking-tight text-gray-900">
-              <span>Готові утеплити будинок</span>{" "}
-              <br className="hidden sm:block" />
-              <span>без зайвих витрат?</span>
-            </p>
-
-            <a
-              href="#contact"
-              className="mt-6 inline-flex items-center justify-center rounded-full bg-(--blue) px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
-            >
-              Отримати розрахунок
-            </a>
-
-            <p className="mt-6 max-w-full text-base leading-6 text-gray-500 md:max-w-sm">
-              Розрахуємо вартість і підберемо оптимальну товщину ППУ під ваш
-              об&apos;єкт.
-            </p>
-          </article>
+          <SolvingCTA
+            title={ctaTitle}
+            description={ctaDescription}
+            buttonText={buttonText}
+          />
         </div>
 
+        {/* DESKTOP */}
+
         <div className="hidden lg:block">
+          {/* FEATURED CARD */}
+
           <article className="mt-16">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-24">
               <div className="order-1 lg:order-2">
@@ -198,30 +189,18 @@ export default function Solving() {
             </div>
           </article>
 
+          {/* OTHER CARDS + CTA */}
+
           <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
             {rest.map((post) => (
               <ProblemCard key={post.id} post={post} />
             ))}
 
-            <article className="relative flex h-full flex-col items-end justify-end px-8 py-12 text-right">
-              <p className="text-2xl font-semibold tracking-tight text-gray-900">
-                <span>Готові утеплити будинок</span>{" "}
-                <br className="hidden sm:block" />
-                <span>без зайвих витрат?</span>
-              </p>
-
-              <a
-                href="#contact"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-(--blue) px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
-              >
-                Отримати розрахунок
-              </a>
-
-              <p className="mt-6 max-w-sm text-base leading-6 text-gray-500">
-                Розрахуємо вартість і підберемо оптимальну товщину ППУ під ваш
-                об&apos;єкт.
-              </p>
-            </article>
+            <SolvingCTA
+              title={ctaTitle}
+              description={ctaDescription}
+              buttonText={buttonText}
+            />
           </div>
         </div>
       </div>

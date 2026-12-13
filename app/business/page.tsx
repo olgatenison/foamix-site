@@ -10,12 +10,19 @@ import {
   businessInsulationComparison,
   businessHowWeWork,
   businessStats,
+  businessApproach,
+  businessFAQ,
+  businessSolving,
 } from "../data/business";
 import HowToChoosePpu from "../components/HowToChoosePpu";
 import { businessHowToChoosePpu } from "../data/business";
 import InsulationComparison from "../components/InsulationComparison";
 import HowWeWork from "../components/HowWeWork";
 import StatsSection from "../components/Stats";
+import Approach from "../components/Approach";
+import FAQ from "../components/FAQ";
+import ContactBusiness from "../components/ContactBusiness";
+import Solving from "../components/Solving";
 
 export default function Business() {
   return (
@@ -28,6 +35,10 @@ export default function Business() {
       <InsulationComparison {...businessInsulationComparison} />
       <HowWeWork {...businessHowWeWork} />
       <StatsSection stats={businessStats} />
+      <Solving {...businessSolving} />
+      <Approach {...businessApproach} />
+      <FAQ {...businessFAQ} />
+      <ContactBusiness />
     </div>
   );
 }

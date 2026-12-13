@@ -19,6 +19,9 @@ import {
   residentialInsulationComparison,
   residentialHowWeWork,
   residentialStats,
+  residentialApproach,
+  residentialFAQ,
+  residentialSolving,
 } from "./data/residential";
 
 export default function Home() {
@@ -147,9 +150,9 @@ export default function Home() {
         <InsulationComparison {...residentialInsulationComparison} />
         <HowWeWork {...residentialHowWeWork} />
         <StatsSection stats={residentialStats} />
-        <Solving />
-        <Approach />
-        <FAQ />
+        <Solving {...residentialSolving} />
+        <Approach {...residentialApproach} />
+        <FAQ {...residentialFAQ} />
         <Contact />
       </div>
     </>

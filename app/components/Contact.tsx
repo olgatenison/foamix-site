@@ -56,7 +56,10 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          source: "residential",
+        }),
       });
 
       if (!res.ok) throw new Error("Request failed");

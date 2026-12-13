@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Features from "./components/Features";
@@ -10,6 +12,7 @@ import Solving from "./components/Solving";
 import Approach from "./components/Approach";
 import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
+
 import {
   residentialMarquee,
   residentialHero,
@@ -24,109 +27,161 @@ import {
   residentialSolving,
 } from "./data/residential";
 
-export default function Home() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+// ==========================================
+// SEO — B2C
+// ==========================================
+
+export const metadata: Metadata = {
+  title: "Утеплення будинків пінополіуретаном по всій Україні",
+
+  description:
+    "Професійне утеплення будинків, дахів, мансард, стін та перекриттів пінополіуретаном по всій Україні. Ціна від 400 грн/м². Безкоштовна консультація та прорахунок.",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Foamix",
+    locale: "uk_UA",
+
+    title: "Утеплення будинків пінополіуретаном | Foamix",
+
+    description:
+      "Енергоефективне утеплення будинків, дахів та мансард ППУ по всій Україні. Ціна від 400 грн/м².",
+
+    images: [
       {
-        "@type": "Organization",
-        "@id": "https://foamix.com.ua/#organization",
-        name: "Foamix",
-        url: "https://foamix.com.ua",
-        logo: "https://foamix.com.ua/favicon/favicon-96x96.png",
-        telephone: "+380770120077",
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://foamix.com.ua/#website",
-        url: "https://foamix.com.ua",
-        name: "Foamix",
-        publisher: {
-          "@id": "https://foamix.com.ua/#organization",
-        },
-        inLanguage: "uk-UA",
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://foamix.com.ua/#faq",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Скільки коштує утеплення пінополіуретаном?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Вартість залежить від площі, товщини шару, типу об'єкта та умов нанесення. Ціна на сайті вказана орієнтовно — для точного прорахунку залиште заявку або зв'яжіться з нами.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Чому на сайті вказано ціну «від 345 грн/м²»?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Це базовий орієнтир. Фінальна вартість залежить від площі, необхідної товщини шару, типу поверхні, складності доступу до об'єкта та умов виконання робіт.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Від чого залежить товщина шару ППУ?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Товщина підбирається індивідуально — залежно від типу конструкції, рівня тепловтрат, призначення приміщення та бажаного результату.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Скільки часу займає утеплення?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Терміни залежать від площі та складності об'єкта, але більшість робіт виконується від 1 дня.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Що саме можна утеплювати пінополіуретаном?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "ППУ підходить для утеплення будинків, дахів, мансард, перекриттів, фасадів, підвалів, ангарів, складів, холодильних камер, комерційних і промислових приміщень.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Чи можна утеплювати ППУ взимку?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "У багатьох випадках так, але можливість виконання робіт залежить від типу поверхні, погодних умов і технологічних вимог до нанесення.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Чи безпечний пінополіуретан для житлових приміщень?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Після правильного нанесення та повного застигання пінополіуретан є безпечним для використання в житлових приміщеннях.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Чи потрібно готувати об'єкт перед приїздом?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Зазвичай потрібен доступ до об'єкта, можливість підключення до електромережі та вільний під'їзд.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Як замовити прорахунок утеплення?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Залиште заявку на сайті або зателефонуйте нам. Ми уточнимо параметри об'єкта та підготуємо попередній розрахунок вартості.",
-            },
-          },
-        ],
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Foamix — утеплення будинків пінополіуретаном",
       },
     ],
-  };
+  },
 
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Утеплення будинків пінополіуретаном | Foamix",
+
+    description:
+      "Професійне утеплення житлових будинків пінополіуретаном. Ціна від 400 грн/м².",
+
+    images: ["/og-image.png"],
+  },
+};
+
+// ==========================================
+// STRUCTURED DATA — JSON-LD
+// ==========================================
+
+const jsonLd = {
+  "@context": "https://schema.org",
+
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://foamix.com.ua/#organization",
+      name: "Foamix",
+      url: "https://foamix.com.ua",
+      logo: "https://foamix.com.ua/favicon/favicon-96x96.png",
+      telephone: "+380770120077",
+      email: "Foamix2025@gmail.com",
+
+      sameAs: [
+        "https://www.facebook.com/foamix.ua",
+        "https://www.instagram.com/foamix.ua/",
+      ],
+    },
+
+    {
+      "@type": "WebSite",
+      "@id": "https://foamix.com.ua/#website",
+      url: "https://foamix.com.ua",
+      name: "Foamix",
+
+      publisher: {
+        "@id": "https://foamix.com.ua/#organization",
+      },
+
+      inLanguage: "uk-UA",
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://foamix.com.ua/#webpage",
+      url: "https://foamix.com.ua/",
+
+      name: "Утеплення будинків пінополіуретаном | Foamix",
+
+      description: metadata.description,
+
+      isPartOf: {
+        "@id": "https://foamix.com.ua/#website",
+      },
+
+      about: {
+        "@id": "https://foamix.com.ua/#service",
+      },
+
+      inLanguage: "uk-UA",
+    },
+
+    {
+      "@type": "Service",
+      "@id": "https://foamix.com.ua/#service",
+
+      name: "Утеплення житлових будинків пінополіуретаном",
+
+      serviceType: "Утеплення пінополіуретаном (ППУ)",
+
+      description:
+        "Професійне утеплення будинків, дахів, мансард, стін та перекриттів пінополіуретаном.",
+
+      url: "https://foamix.com.ua/",
+
+      provider: {
+        "@id": "https://foamix.com.ua/#organization",
+      },
+
+      areaServed: {
+        "@type": "Country",
+        name: "Україна",
+      },
+    },
+
+    {
+      "@type": "FAQPage",
+      "@id": "https://foamix.com.ua/#faq",
+
+      isPartOf: {
+        "@id": "https://foamix.com.ua/#webpage",
+      },
+
+      inLanguage: "uk-UA",
+
+      mainEntity: residentialFAQ.faqs.map((faq) => ({
+        "@type": "Question",
+
+        name: faq.question,
+
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
+
+// ==========================================
+// HOME PAGE — B2C
+// ==========================================
+
+export default function Home() {
   return (
     <>
       <script
@@ -145,14 +200,23 @@ export default function Home() {
           title={residentialFeaturesTitle}
           features={residentialFeatures}
         />
+
         <PpuTypes />
+
         <HowToChoosePpu {...residentialHowToChoosePpu} />
+
         <InsulationComparison {...residentialInsulationComparison} />
+
         <HowWeWork {...residentialHowWeWork} />
+
         <StatsSection stats={residentialStats} />
+
         <Solving {...residentialSolving} />
+
         <Approach {...residentialApproach} />
+
         <FAQ {...residentialFAQ} />
+
         <Contact />
       </div>
     </>

@@ -72,7 +72,7 @@ export default function Footer() {
 
         <div className="flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-            <p className="text-white/80">© 2025 Foamix, Всі права захищені.</p>
+            <p className="text-white/80">© 2026 Foamix, Всі права захищені.</p>
             <a
               href="https://dvi.digital"
               target="_blank"

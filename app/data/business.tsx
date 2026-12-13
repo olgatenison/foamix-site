@@ -43,7 +43,7 @@ export const businessHero = {
 
   buttonText: "Отримати прорахунок вартості",
 
-  imageSrc: "/business-hero.webp",
+  imageSrc: "/bus.png",
   imageAlt: "Промисловий металевий ангар взимку",
   imagePosition: "object-[30%_center]",
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import ContactButton from "./ContactButton";
 
 type Step = {
   title: string;
@@ -36,7 +37,6 @@ export default function HowWeWorkPinterest({
   const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(-1);
-
   const [lineTop, setLineTop] = useState(0);
   const [lineHeight, setLineHeight] = useState(0);
   const [fillHeight, setFillHeight] = useState(0);
@@ -104,17 +104,22 @@ export default function HowWeWorkPinterest({
   }, []);
 
   return (
-    <section className="" ref={wrapRef}>
+    <section ref={wrapRef}>
       <div className="px-6 py-12 sm:px-10 sm:py-14">
         <div className="mx-auto max-w-4xl">
-          <div className="">
+          {/* TITLE */}
+
+          <div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-gray-900 text-balance text-center max-w-2xl mx-auto">
               Як ми працюємо?
             </h2>
           </div>
 
+          {/* TIMELINE */}
+
           <div className="relative mt-10" ref={timelineRef}>
             {/* TIMELINE BACKGROUND */}
+
             <div
               className="pointer-events-none absolute left-5 w-px bg-(--blue)/25 lg:left-1/2 lg:-translate-x-1/2"
               style={{
@@ -124,6 +129,7 @@ export default function HowWeWorkPinterest({
             />
 
             {/* TIMELINE PROGRESS */}
+
             <div
               className="pointer-events-none absolute left-5 w-px bg-(--blue) lg:left-1/2 lg:-translate-x-1/2"
               style={{
@@ -148,6 +154,7 @@ export default function HowWeWorkPinterest({
                   >
                     <div className="grid grid-cols-[40px_1fr] gap-5 lg:grid-cols-[1fr_80px_1fr]">
                       {/* DESKTOP LEFT */}
+
                       <div className="hidden lg:block">
                         {isLeft ? (
                           <div
@@ -185,6 +192,7 @@ export default function HowWeWorkPinterest({
                       </div>
 
                       {/* NUMBER BADGE */}
+
                       <div className="relative flex justify-center">
                         <div
                           ref={(node) => {
@@ -210,6 +218,7 @@ export default function HowWeWorkPinterest({
 
                       <div>
                         {/* MOBILE CARD */}
+
                         <div
                           className={[
                             "lg:hidden max-w-180 rounded-3xl p-6 shadow-sm transition-colors duration-300",
@@ -230,6 +239,7 @@ export default function HowWeWorkPinterest({
                         </div>
 
                         {/* DESKTOP RIGHT */}
+
                         <div className="hidden lg:block">
                           {!isLeft ? (
                             <div
@@ -272,14 +282,13 @@ export default function HowWeWorkPinterest({
               })}
             </ul>
 
-            {/* CTA */}
-            <div className="mt-3 flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
-                className="bg-(--blue) px-5 py-4 text-sm font-semibold text-white shadow-sm hover:bg-(--hover-blue) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--blue) uppercase w-96 rounded-3xl text-center"
-              >
+            {/* CTA BUTTON */}
+
+            {/* CTA BUTTON */}
+            <div className="mt-8 flex justify-center">
+              <ContactButton className="w-fit text-center">
                 {buttonText}
-              </a>
+              </ContactButton>
             </div>
           </div>
         </div>

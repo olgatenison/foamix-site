@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import ContactButton from "./ContactButton";
 
 type Post = {
   id: number;
@@ -82,12 +83,11 @@ function SolvingCTA({
         {title}
       </p>
 
-      <a
-        href="#contact"
-        className="mt-6 inline-flex items-center justify-center rounded-full bg-(--blue) px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
-      >
-        {buttonText}
-      </a>
+      <div className="mt-6">
+        <ContactButton className="w-fit text-center">
+          {buttonText}
+        </ContactButton>
+      </div>
 
       <p className="mt-6 max-w-full text-base leading-6 text-gray-500 md:max-w-sm">
         {description}

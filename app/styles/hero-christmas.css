@@ -1,0 +1,533 @@
+/* app\styles\hero-christmas.css */
+/* ==========================================
+   CHRISTMAS HERO — BACKGROUND
+========================================== */
+
+.foamix-christmas-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #172031;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 42%,
+      #f6faff 0%,
+      #e1eefb 37%,
+      transparent 76%
+    ),
+    linear-gradient(120deg, #c0dcf3, #99bddd);
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.fc-layout {
+  position: relative;
+  z-index: 3;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 50px);
+
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px clamp(36px, 6vw, 100px) 150px;
+}
+
+/* ==========================================
+   LEFT COLUMN
+========================================== */
+
+.fc-copy {
+  min-width: 0;
+  text-align: left;
+}
+
+.fc-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.5;
+}
+
+.fc-subtitle img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.fc-copy h1 {
+  margin: 28px 0 0;
+
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+
+  overflow-wrap: anywhere;
+}
+
+.fc-description {
+  margin-top: 30px;
+
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.65;
+  color: #354357;
+}
+
+/* ==========================================
+   CTA BUTTON
+========================================== */
+
+.fc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 16px 23px;
+
+  border-radius: 999px;
+  border: 1px solid #ffffff99;
+
+  background: linear-gradient(110deg, #087fbf, #07518a);
+  color: white;
+
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  box-shadow: 0 8px 26px #23649b30;
+
+  transition:
+    filter 0.25s ease,
+    transform 0.25s ease;
+}
+
+.fc-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.fc-button:focus-visible {
+  outline: 2px solid #07518a;
+  outline-offset: 4px;
+}
+
+.fc-button-icon {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+/* ==========================================
+   RIGHT COLUMN — MAIN PHOTO
+========================================== */
+
+.fc-visual {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.fc-photo {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+
+  border-radius: clamp(24px, 5vw, 78px);
+  border: 2px solid #ffffffaa;
+
+  background: #d3e2f0;
+  box-shadow: 0 18px 65px #255a8b26;
+}
+
+.fc-photo img {
+  object-fit: cover;
+}
+
+/* ==========================================
+   FROZEN BADGE
+========================================== */
+
+.fc-badge {
+  position: absolute;
+
+  top: 50%;
+  right: -9%;
+
+  transform: translateY(-50%);
+  z-index: 2;
+
+  width: clamp(200px, 21vw, 290px);
+  aspect-ratio: 1;
+
+  background: url("/christmas/frozen-badge.webp") center / contain no-repeat;
+
+  filter: drop-shadow(0 10px 15px #15518330);
+}
+
+.fc-badge-content {
+  position: absolute;
+  inset: 14% 16% 26% 13%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: #ffffff;
+  text-align: center;
+}
+
+.fc-gift {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.fc-badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.fc-badge-text > span {
+  display: block;
+}
+
+.fc-badge-text > span:first-child {
+  font-size: clamp(18px, 1.8vw, 27px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.fc-badge-text > span:not(:first-child) {
+  font-size: clamp(13px, 1.2vw, 18px);
+  line-height: 1.2;
+}
+
+/* ==========================================
+   CHRISTMAS TREES
+========================================== */
+
+.fc-tree {
+  position: absolute;
+  bottom: 63px;
+
+  width: clamp(95px, 13vw, 230px);
+  height: auto;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fc-tree-left {
+  left: -48px;
+}
+
+.fc-tree-right {
+  right: -48px;
+  transform: scaleX(-1);
+}
+
+/* ==========================================
+   LARGE DECORATIVE SNOWFLAKES
+========================================== */
+
+.fc-large-flake {
+  position: absolute;
+  z-index: 1;
+
+  width: 64px;
+  height: 64px;
+
+  color: #ffffff;
+
+  pointer-events: none;
+}
+
+.fc-large-flake-left {
+  top: 28px;
+  left: 18px;
+  opacity: 0.8;
+}
+
+.fc-large-flake-right {
+  top: 40px;
+  right: 12px;
+  opacity: 0.85;
+}
+
+/* ==========================================
+   ANIMATED SNOWFALL
+========================================== */
+
+.fc-snowfall {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  z-index: 4;
+
+  pointer-events: none;
+}
+
+.fc-flake {
+  position: absolute;
+  top: var(--rest);
+
+  color: #ffffff;
+
+  filter: drop-shadow(0 0 2px #8fb9e5);
+}
+
+.fc-flake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fc-dot {
+  border-radius: 50%;
+  background: #ffffff;
+
+  box-shadow: 0 0 6px #ffffff99;
+}
+
+@keyframes fc-fall {
+  from {
+    top: -7%;
+    transform: translateX(0) rotate(0deg);
+  }
+
+  to {
+    top: 107%;
+    transform: translateX(var(--drift)) rotate(150deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fc-flake {
+    animation: fc-fall var(--duration) linear var(--delay) infinite;
+  }
+}
+
+/* ==========================================
+   SNOWDRIFTS
+========================================== */
+
+.fc-drifts {
+  position: absolute;
+  inset: auto 0 0;
+
+  height: 125px;
+
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.fc-drift-back,
+.fc-drift-front {
+  position: absolute;
+  inset: 0;
+}
+
+.fc-drift-back {
+  background: linear-gradient(180deg, #f8fcff, #b5d3ec 70%, #e0effa);
+
+  clip-path: polygon(
+    0 24%,
+    6% 14%,
+    13% 17%,
+    23% 36%,
+    33% 21%,
+    42% 14%,
+    51% 30%,
+    64% 42%,
+    76% 18%,
+    88% 11%,
+    100% 20%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.fc-drift-front {
+  background: linear-gradient(180deg, #e2f1ff, #ffffff 90%);
+
+  clip-path: polygon(
+    0 55%,
+    9% 32%,
+    19% 34%,
+    33% 55%,
+    46% 35%,
+    57% 42%,
+    67% 54%,
+    78% 39%,
+    90% 22%,
+    100% 10%,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .fc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+
+    max-width: 760px;
+    padding: 40px 32px 170px;
+  }
+
+  .fc-copy h1 {
+    font-size: clamp(34px, 6vw, 54px);
+    max-width: 650px;
+  }
+
+  .fc-visual {
+    padding-bottom: 65px;
+  }
+
+  .fc-badge {
+    width: 220px;
+
+    right: 0;
+    top: auto;
+    bottom: -6px;
+
+    transform: none;
+  }
+
+  .fc-badge-text > span:first-child {
+    font-size: 21px;
+  }
+
+  .fc-badge-text > span:not(:first-child) {
+    font-size: 15px;
+  }
+
+  .fc-large-flake-left {
+    left: -18px;
+    top: 6px;
+
+    width: 52px;
+    height: 52px;
+  }
+
+  .fc-large-flake-right {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 639px) {
+  .fc-layout {
+    padding: 32px 20px 116px;
+    gap: 25px;
+  }
+
+  .fc-copy h1 {
+    margin-top: 20px;
+    font-size: clamp(30px, 7.5vw, 42px);
+  }
+
+  .fc-description {
+    margin-top: 20px;
+  }
+
+  .fc-button {
+    padding: 13px 15px;
+  }
+
+  .fc-photo {
+    aspect-ratio: 5 / 4;
+  }
+
+  .fc-visual {
+    padding-bottom: 68px;
+  }
+
+  .fc-badge {
+    width: 178px;
+    bottom: -3px;
+  }
+
+  .fc-badge-content {
+    gap: 4px;
+  }
+
+  .fc-gift {
+    width: 25px;
+    height: 25px;
+  }
+
+  .fc-badge-text > span:first-child {
+    font-size: 17px;
+  }
+
+  .fc-badge-text > span:not(:first-child) {
+    font-size: 12px;
+  }
+
+  .fc-tree {
+    width: 112px;
+    bottom: 40px;
+  }
+
+  .fc-tree-left {
+    left: -35px;
+  }
+
+  .fc-tree-right {
+    right: -35px;
+  }
+
+  .fc-drifts {
+    height: 75px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-button {
+    transition: none;
+  }
+
+  .fc-button:hover {
+    transform: none;
+  }
+}
+
+.fc-button.fc-button-inline {
+  margin-top: 0;
+}

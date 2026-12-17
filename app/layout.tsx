@@ -4,7 +4,9 @@ import { GoogleTagManager } from "@next/third-parties/google";
 
 import "./globals.css";
 import "./styles/christmas.css";
+import "./styles/hero-christmas.css";
 import { seasonal } from "./config/seasonal";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Cookies from "./components/Cookies";

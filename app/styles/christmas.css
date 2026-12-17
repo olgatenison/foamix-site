@@ -1,0 +1,273 @@
+/* ==========================================
+   CHRISTMAS CONTACT — BACKGROUND
+========================================== */
+
+.fc-contact-christmas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 3%, transparent 30%),
+    radial-gradient(
+      ellipse at 50% 40%,
+      #f8fbff 0%,
+      #eaf3fc 40%,
+      transparent 80%
+    ),
+    linear-gradient(135deg, #d3e6f7 0%, #e3effb 45%, #a8cbea 100%);
+}
+
+.fc-contact-christmas > section {
+  background: transparent;
+}
+
+/* ==========================================
+   CONTACT — DECOR LAYER
+========================================== */
+
+.fc-contact-decor {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==========================================
+   CONTACT — CHRISTMAS TREES
+========================================== */
+
+.fc-contact-tree {
+  position: absolute;
+  bottom: 10px;
+
+  width: clamp(120px, 17vw, 270px);
+  height: auto;
+
+  opacity: 0.85;
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+.fc-contact-tree-left {
+  left: -60px;
+}
+
+.fc-contact-tree-right {
+  right: -60px;
+  transform: scaleX(-1);
+}
+
+/* ==========================================
+   CONTACT — SVG SNOWFLAKES
+========================================== */
+
+.fc-contact-decor > svg.fc-contact-flake {
+  position: absolute;
+  display: block;
+
+  width: var(--flake-size, 30px);
+  height: var(--flake-size, 30px);
+
+  max-width: 80px;
+  max-height: 80px;
+
+  color: #ffffff;
+  opacity: 0.75;
+
+  pointer-events: none;
+  user-select: none;
+
+  filter: drop-shadow(0 2px 6px #80afd555);
+}
+
+.fc-contact-flake-1 {
+  --flake-size: 64px;
+
+  top: 5%;
+  left: 3%;
+
+  transform: rotate(15deg);
+}
+
+.fc-contact-flake-2 {
+  --flake-size: 24px;
+
+  top: 30%;
+  left: 7%;
+}
+
+.fc-contact-flake-3 {
+  --flake-size: 75px;
+
+  top: 12%;
+  right: 4%;
+
+  transform: rotate(-15deg);
+}
+
+.fc-contact-flake-4 {
+  --flake-size: 28px;
+
+  top: 45%;
+  right: 8%;
+}
+
+.fc-contact-flake-5 {
+  --flake-size: 38px;
+
+  bottom: 30%;
+  left: 3%;
+}
+
+.fc-contact-flake-6 {
+  --flake-size: 44px;
+
+  bottom: 35%;
+  right: 2%;
+}
+
+/* ==========================================
+   CONTACT — ANIMATED SNOWFALL
+========================================== */
+
+.fc-contact-decor .fc-snowfall {
+  z-index: 1;
+  opacity: 0.65;
+
+  pointer-events: none;
+}
+
+.fc-contact-decor .fc-flake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   CONTACT — SNOWDRIFTS
+========================================== */
+
+.fc-contact-decor::before,
+.fc-contact-decor::after {
+  content: "";
+
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+
+  pointer-events: none;
+}
+
+/* BACK SNOWDRIFTS */
+
+.fc-contact-decor::before {
+  height: 110px;
+  z-index: 0;
+
+  background:
+    radial-gradient(ellipse 32% 100% at 8% 100%, #f2f8ff 98%, transparent 100%),
+    radial-gradient(ellipse 30% 70% at 43% 100%, #d5e7f8 98%, transparent 100%),
+    radial-gradient(ellipse 36% 95% at 90% 100%, #edf6ff 98%, transparent 100%);
+}
+
+/* FRONT SNOWDRIFTS */
+
+.fc-contact-decor::after {
+  height: 65px;
+  z-index: 2;
+
+  background:
+    radial-gradient(ellipse 40% 90% at 0% 100%, #ffffff 98%, transparent 100%),
+    radial-gradient(ellipse 35% 65% at 45% 100%, #f7fbff 98%, transparent 100%),
+    radial-gradient(
+      ellipse 40% 100% at 100% 100%,
+      #ffffff 98%,
+      transparent 100%
+    );
+}
+
+/* ==========================================
+   APPROACH — CHRISTMAS BADGE
+========================================== */
+
+.fc-approach-badge {
+  position: relative;
+
+  width: clamp(150px, 14vw, 200px);
+  aspect-ratio: 1;
+
+  background: url("/christmas/frozen-badge.webp") center / contain no-repeat;
+
+  filter: drop-shadow(0 8px 15px #15518330);
+}
+
+.fc-approach-badge-content {
+  position: absolute;
+  inset: 12% 13% 26% 10%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  text-align: center;
+
+  font-size: clamp(12px, 1.15vw, 16px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  /* CHRISTMAS TREES */
+
+  .fc-contact-tree {
+    width: 110px;
+    bottom: 0;
+    opacity: 0.4;
+  }
+
+  .fc-contact-tree-left {
+    left: -40px;
+  }
+
+  .fc-contact-tree-right {
+    right: -40px;
+  }
+
+  /* SNOWFLAKES */
+
+  .fc-contact-flake-1,
+  .fc-contact-flake-3 {
+    --flake-size: 35px;
+  }
+
+  .fc-contact-decor > svg.fc-contact-flake-2,
+  .fc-contact-decor > svg.fc-contact-flake-4,
+  .fc-contact-decor > svg.fc-contact-flake-5,
+  .fc-contact-decor > svg.fc-contact-flake-6 {
+    display: none;
+  }
+
+  .fc-contact-decor .fc-snowfall {
+    opacity: 0.4;
+  }
+
+  /* SNOWDRIFTS */
+
+  .fc-contact-decor::before {
+    height: 65px;
+  }
+
+  .fc-contact-decor::after {
+    height: 35px;
+  }
+}

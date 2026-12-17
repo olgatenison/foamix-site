@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { SVGProps } from "react";
+import { seasonal } from "../config/seasonal";
 
 type ApproachStep = {
   title: string;
@@ -38,6 +39,7 @@ export default function Approach({
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
           {/* LEFT COLUMN */}
+
           <div>
             <div className="max-w-xl">
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-gray-900 max-w-2xl text-balance">
@@ -48,6 +50,8 @@ export default function Approach({
                 {description}
               </p>
             </div>
+
+            {/* IMAGE */}
 
             <div className="relative mt-8">
               <div className="relative overflow-hidden rounded-3xl bg-slate-100 shadow-sm ring-1 ring-black/5">
@@ -65,19 +69,35 @@ export default function Approach({
               </div>
 
               {/* FLOATING BADGE */}
+
               <div className="pointer-events-none absolute -right-3 top-8 sm:-right-6 sm:top-10">
-                <div className="grid h-32 w-32 place-items-center rounded-full bg-(--blue) text-center shadow-lg ring-1 ring-black/10 sm:h-36 sm:w-36">
-                  <div className="px-4 text-sm font-semibold leading-tight text-white">
-                    Безкоштовна
-                    <br />
-                    консультація
+                {seasonal.christmas ? (
+                  /* CHRISTMAS BADGE */
+
+                  <div className="fc-approach-badge">
+                    <div className="fc-approach-badge-content">
+                      Безкоштовна
+                      <br />
+                      консультація
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  /* STANDARD BADGE */
+
+                  <div className="grid h-32 w-32 place-items-center rounded-full bg-(--blue) text-center shadow-lg ring-1 ring-black/10 sm:h-36 sm:w-36">
+                    <div className="px-4 text-sm font-semibold leading-tight text-white">
+                      Безкоштовна
+                      <br />
+                      консультація
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
 
           {/* RIGHT COLUMN */}
+
           <div>
             <ol className="space-y-3">
               {steps.map((s, idx) => {
@@ -86,9 +106,13 @@ export default function Approach({
                 return (
                   <li key={s.title} className="bg-white p-5">
                     <div className="flex items-start gap-4">
+                      {/* STEP NUMBER */}
+
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-(--blue) text-sm font-semibold text-white">
                         {number}
                       </div>
+
+                      {/* STEP CONTENT */}
 
                       <div className="min-w-0">
                         <div className="text-base font-semibold text-slate-900 pb-3">

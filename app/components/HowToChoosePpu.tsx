@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ContactButton from "./ContactButton";
 
 type HowToChoosePpuProps = {
   title: string;
@@ -57,20 +58,15 @@ export default function HowToChoosePpu({
                     className="h-6 w-6 rounded-md object-cover"
                     priority
                   />
+
                   <span className="text-base text-gray-800">{item}</span>
                 </li>
               ))}
             </ul>
 
+            {/* CTA */}
             <div className="mt-10 flex gap-3 items-center flex-wrap">
-              <div className="flex items-center">
-                <a
-                  href="#contact"
-                  className="bg-(--blue) px-5 py-4 text-sm font-semibold text-white shadow-sm hover:bg-(--hover-blue) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--blue) uppercase rounded-full shrink-0"
-                >
-                  {buttonText}
-                </a>
-              </div>
+              <ContactButton>{buttonText}</ContactButton>
 
               <p className="text-sm text-gray-700 max-w-[320px]">
                 {helperText}

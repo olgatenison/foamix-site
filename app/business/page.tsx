@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import Features from "../components/Features";
 import PpuTypesBusiness from "../components/PpuTypesBusiness";
@@ -12,6 +11,10 @@ import Solving from "../components/Solving";
 import Approach from "../components/Approach";
 import FAQ from "../components/FAQ";
 import ContactBusiness from "../components/ContactBusiness";
+import ContactChristmasDecor from "../components/ContactChristmasDecor";
+import Hero from "../components/Hero";
+import HeroChristmas from "../components/HeroChristmas";
+import { seasonal } from "../config/seasonal";
 
 import {
   businessMarquee,
@@ -199,8 +202,16 @@ export default function Business() {
 
       <div>
         <Marquee items={businessMarquee} />
-
-        <Hero {...businessHero} />
+        {seasonal.christmas ? (
+          <HeroChristmas
+            {...businessHero}
+            imageSrc="/christmas/business-hero-christmas.webp"
+            imageAlt="Промисловий склад взимку"
+            imagePosition="object-center"
+          />
+        ) : (
+          <Hero {...businessHero} />
+        )}
 
         <Features title={businessFeaturesTitle} features={businessFeatures} />
 
@@ -216,11 +227,22 @@ export default function Business() {
 
         <Solving {...businessSolving} />
 
-        <Approach {...businessApproach} />
+        <Approach
+          {...businessApproach}
+          imageSrc={
+            seasonal.christmas
+              ? "/christmas/business-approach-christmas.webp"
+              : businessApproach.imageSrc
+          }
+        />
 
         <FAQ {...businessFAQ} />
 
-        <ContactBusiness />
+        <div className={seasonal.christmas ? "fc-contact-christmas" : ""}>
+          {seasonal.christmas && <ContactChristmasDecor />}
+
+          <ContactBusiness />
+        </div>
       </div>
     </>
   );

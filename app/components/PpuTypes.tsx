@@ -6,7 +6,11 @@ export type PpuRow = {
   note?: string;
 };
 
-const sprayPpu: PpuRow[] = [
+// ==========================================
+// SPRAY POLYURETHANE FOAM
+// ==========================================
+
+export const sprayPpu: PpuRow[] = [
   {
     type: "Відкритопористий пінополіуретан (м’який)",
     density: "~ 8–15 кг/м³",
@@ -41,6 +45,10 @@ const sprayPpu: PpuRow[] = [
   },
 ];
 
+// ==========================================
+// POUR POLYURETHANE FOAM
+// ==========================================
+
 export const pourPpu: PpuRow[] = [
   {
     type: "Ливарний (ін’єкційний) пінополіуретан",
@@ -59,6 +67,10 @@ export const pourPpu: PpuRow[] = [
   },
 ];
 
+// ==========================================
+// BULLETS
+// ==========================================
+
 type BulletsProps = {
   items: string[];
 };
@@ -73,6 +85,10 @@ function Bullets({ items }: BulletsProps) {
   );
 }
 
+// ==========================================
+// MOBILE CARD
+// ==========================================
+
 function MobileRowCard({ row }: { row: PpuRow }) {
   return (
     <div className="w-full rounded-xl bg-white shadow ring-1 ring-black/5">
@@ -82,6 +98,7 @@ function MobileRowCard({ row }: { row: PpuRow }) {
             <div className="text-sm font-semibold text-gray-900">
               {row.type}
             </div>
+
             <div className="mt-1 text-xs text-gray-500">{row.density}</div>
           </div>
 
@@ -91,28 +108,37 @@ function MobileRowCard({ row }: { row: PpuRow }) {
         </div>
 
         <div className="mt-4 space-y-4">
+          {/* USAGE */}
+
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-gray-700">
               Застосовується
             </div>
+
             <div className="mt-2 text-sm text-gray-600">
               <Bullets items={row.usage} />
             </div>
           </div>
 
+          {/* BENEFITS */}
+
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-gray-700">
               Переваги
             </div>
+
             <div className="mt-2 text-sm text-gray-600">
               <Bullets items={row.benefits} />
             </div>
           </div>
 
+          {/* NOTE */}
+
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-gray-700">
               Примітка
             </div>
+
             <div className="mt-2 text-sm text-gray-600">
               {row.note ?? <span className="text-gray-400">—</span>}
             </div>
@@ -122,6 +148,10 @@ function MobileRowCard({ row }: { row: PpuRow }) {
     </div>
   );
 }
+
+// ==========================================
+// REUSABLE PPU TABLE
+// ==========================================
 
 type PpuTableProps<T extends PpuRow> = {
   title: string;
@@ -137,14 +167,19 @@ export function PpuTable<T extends PpuRow>({
   return (
     <section className="mx-auto w-full max-w-7xl px-6">
       <div className="w-full space-y-6 xl:grid xl:grid-cols-[320px_minmax(0,1fr)] xl:gap-10 xl:space-y-0">
+        {/* TITLE AND DESCRIPTION */}
+
         <div className="w-full">
           <h3 className="text-3xl font-semibold uppercase text-gray-900 hyphens-auto lg:text-xl wrap-break-word text-balance">
             {title}
           </h3>
+
           <p className="mt-2 text-sm text-gray-700">{description}</p>
         </div>
 
         <div className="w-full min-w-0">
+          {/* MOBILE CARDS */}
+
           <div className="space-y-4 md:hidden">
             {rows.map((row) => (
               <MobileRowCard key={row.type} row={row} />
@@ -155,6 +190,8 @@ export function PpuTable<T extends PpuRow>({
               системи та умов нанесення.
             </div>
           </div>
+
+          {/* DESKTOP TABLE */}
 
           <div className="hidden md:block">
             <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -169,6 +206,8 @@ export function PpuTable<T extends PpuRow>({
                       <col className="w-[24%]" />
                     </colgroup>
 
+                    {/* TABLE HEADER */}
+
                     <thead className="bg-gray-50/50">
                       <tr>
                         <th
@@ -177,24 +216,28 @@ export function PpuTable<T extends PpuRow>({
                         >
                           Вид
                         </th>
+
                         <th
                           scope="col"
                           className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"
                         >
                           Щільність
                         </th>
+
                         <th
                           scope="col"
                           className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"
                         >
                           Застосовується
                         </th>
+
                         <th
                           scope="col"
                           className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"
                         >
                           Переваги
                         </th>
+
                         <th
                           scope="col"
                           className="py-3.5 pl-3 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-6"
@@ -203,6 +246,8 @@ export function PpuTable<T extends PpuRow>({
                         </th>
                       </tr>
                     </thead>
+
+                    {/* TABLE BODY */}
 
                     <tbody className="divide-y divide-gray-200 bg-white">
                       {rows.map((row) => (
@@ -247,9 +292,15 @@ export function PpuTable<T extends PpuRow>({
   );
 }
 
+// ==========================================
+// MAIN COMPONENT — STANDARD VERSION
+// ==========================================
+
 export default function PpuTypes() {
   return (
     <div className="space-y-14 overflow-hidden bg-blue-50 py-8 md:py-16 lg:mx-6 lg:rounded-t-[90px]">
+      {/* SECTION HEADER */}
+
       <div className="mx-auto mt-12 max-w-7xl border-b border-gray-200 px-6 pb-6 xl:mt-0">
         <h3 className="max-w-lg text-5xl font-semibold tracking-tight text-gray-900 text-balance wrap-break-word hyphens-auto">
           Види пінополіуретану
@@ -266,6 +317,8 @@ export default function PpuTypes() {
           </span>
         </p>
       </div>
+
+      {/* TABLES */}
 
       <div className="flex flex-col gap-y-10">
         <PpuTable

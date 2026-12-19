@@ -1,0 +1,532 @@
+/* ==========================================
+   CHRISTMAS PPU — SECTION
+========================================== */
+
+.fc-ppu-section {
+  position: relative;
+
+  width: 100%;
+  max-width: 80rem;
+
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.fc-ppu-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.fc-ppu-header h2 {
+  max-width: 500px;
+
+  color: #172031;
+
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+
+  text-wrap: balance;
+}
+
+/* ==========================================
+   TABS
+========================================== */
+
+.fc-ppu-tabs {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  border-bottom: 1px solid #d6e2ed;
+}
+
+.fc-ppu-tabs button {
+  position: relative;
+
+  padding: 14px 20px;
+
+  border: 0;
+  background: transparent;
+
+  color: #64748b;
+
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.fc-ppu-tabs button:hover {
+  color: #0d87c4;
+}
+
+.fc-ppu-tabs button.is-active {
+  color: #0d87c4;
+  font-weight: 600;
+}
+
+/* ACTIVE TAB INDICATOR */
+
+.fc-ppu-tabs button::after {
+  content: "";
+
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(90deg, #439dce, #0d87c4);
+
+  transform: scaleX(0);
+
+  transition: transform 0.35s ease;
+}
+
+.fc-ppu-tabs button.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================
+   MAIN SLIDE
+========================================== */
+
+.fc-ppu-slide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 350px);
+
+  align-items: end;
+  gap: 32px;
+
+  min-height: 560px;
+
+  padding: 40px;
+
+  border-radius: 40px;
+
+  background: #172f46;
+
+  animation: fc-ppu-appear 0.45s ease-out both;
+}
+
+/* ==========================================
+   BACKGROUND PHOTO
+========================================== */
+
+.fc-ppu-photo {
+  position: absolute;
+  inset: 0;
+
+  z-index: -2;
+}
+
+.fc-ppu-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================
+   PHOTO OVERLAY
+========================================== */
+
+.fc-ppu-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background:
+    linear-gradient(90deg, #10243895 0%, #10243840 40%, transparent 75%),
+    linear-gradient(to top, #10243880, transparent 55%);
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   LEFT COLUMN
+========================================== */
+
+.fc-ppu-copy {
+  align-self: end;
+
+  max-width: 480px;
+
+  padding-bottom: 12px;
+
+  color: #ffffff;
+}
+
+.fc-ppu-copy h3 {
+  margin: 0;
+
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+
+  text-wrap: balance;
+}
+
+.fc-ppu-copy p {
+  margin-top: 16px;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  color: #e2efff;
+}
+
+/* ==========================================
+   FLOATING INFORMATION CARD
+========================================== */
+
+.fc-ppu-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 450px;
+
+  box-sizing: border-box;
+
+  padding: 28px;
+
+  border: 1px solid #ffffff90;
+  border-radius: 24px;
+
+  background: #f7fbfff5;
+  color: #172031;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 16px 40px #10243830,
+    0 0 20px #ffffff15;
+}
+
+/* ==========================================
+   CARD TITLES
+========================================== */
+
+.fc-ppu-card h4 {
+  margin: 0;
+
+  color: #172031;
+
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.fc-ppu-card h4:not(:first-child) {
+  padding-top: 16px;
+
+  border-top: 1px solid #d6e2ed;
+}
+
+/* ==========================================
+   CARD LISTS
+========================================== */
+
+.fc-ppu-card ul {
+  display: grid;
+  gap: 8px;
+
+  margin: 12px 0 18px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.fc-ppu-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #475569;
+}
+
+/* CHECK ICONS */
+
+.fc-ppu-card li svg {
+  display: block;
+
+  width: 16px;
+  height: 16px;
+
+  flex: 0 0 16px;
+
+  margin-top: 3px;
+
+  color: #0d87c4;
+
+  stroke-width: 1.8;
+}
+
+/* ==========================================
+   NOTE
+========================================== */
+
+.fc-ppu-note {
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid #d6e2ed;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: #64748b;
+}
+
+/* ==========================================
+   DISCLAIMER
+========================================== */
+
+.fc-ppu-disclaimer {
+  max-width: 800px;
+
+  margin-top: 16px;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: #64748b;
+}
+
+/* ==========================================
+   SMOOTH SLIDE TRANSITION
+========================================== */
+
+@keyframes fc-ppu-appear {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   KEYBOARD FOCUS
+========================================== */
+
+.fc-ppu-tabs button:focus-visible {
+  outline: 2px solid #0d87c4;
+  outline-offset: 4px;
+
+  border-radius: 4px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .fc-ppu-section {
+    padding: 48px 24px;
+  }
+
+  .fc-ppu-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 24px;
+  }
+
+  .fc-ppu-header h2 {
+    max-width: 100%;
+  }
+
+  .fc-ppu-slide {
+    min-height: 540px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 300px);
+
+    gap: 24px;
+
+    padding: 24px;
+
+    border-radius: 32px;
+  }
+
+  .fc-ppu-card {
+    padding: 24px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .fc-ppu-section {
+    padding: 40px 20px;
+  }
+
+  .fc-ppu-header {
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .fc-ppu-header h2 {
+    font-size: clamp(30px, 7vw, 40px);
+  }
+
+  /* MOBILE TABS */
+
+  .fc-ppu-tabs {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding-bottom: 3px;
+
+    scrollbar-width: none;
+  }
+
+  .fc-ppu-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fc-ppu-tabs button {
+    flex: 1 0 auto;
+
+    padding: 12px 10px;
+
+    font-size: 12px;
+  }
+
+  /* MOBILE SLIDE */
+
+  .fc-ppu-slide {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    min-height: 0;
+
+    gap: 20px;
+
+    padding: 220px 16px 16px;
+
+    border-radius: 24px;
+  }
+
+  /* MOBILE PHOTO */
+
+  .fc-ppu-photo {
+    inset: 0 0 auto;
+
+    height: 350px;
+  }
+
+  /* SMOOTH TRANSITION TO BLUE */
+
+  .fc-ppu-overlay {
+    background: linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 100px,
+      #172f4620 180px,
+      #172f4680 260px,
+      #172f46 350px
+    );
+  }
+
+  /* MOBILE COPY */
+
+  .fc-ppu-copy {
+    padding: 0 4px;
+
+    max-width: 100%;
+  }
+
+  .fc-ppu-copy h3 {
+    font-size: clamp(25px, 6vw, 30px);
+  }
+
+  .fc-ppu-copy p {
+    margin-top: 10px;
+
+    font-size: 14px;
+  }
+
+  /* MOBILE INFORMATION CARD */
+
+  .fc-ppu-card {
+    min-height: 0;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background: #f7fbff;
+  }
+
+  .fc-ppu-card h4 {
+    font-size: 15px;
+  }
+
+  .fc-ppu-card li {
+    font-size: 13px;
+  }
+
+  .fc-ppu-note {
+    font-size: 12px;
+  }
+
+  .fc-ppu-disclaimer {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-ppu-slide {
+    animation: none;
+  }
+
+  .fc-ppu-tabs button,
+  .fc-ppu-tabs button::after {
+    transition: none;
+  }
+}

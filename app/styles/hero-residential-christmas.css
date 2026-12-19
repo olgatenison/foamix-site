@@ -1,0 +1,529 @@
+/* ==========================================
+   RESIDENTIAL CHRISTMAS HERO
+========================================== */
+
+.fc-residential-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  margin: 0 24px;
+  min-height: 650px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 0 0 48px 48px;
+
+  background: #172f46;
+  color: #ffffff;
+}
+
+/* ==========================================
+   BACKGROUND IMAGE
+========================================== */
+
+.fc-residential-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.fc-residential-background img {
+  object-fit: cover;
+}
+
+.fc-residential-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgb(10 27 43 / 94%) 0%,
+      rgb(10 27 43 / 75%) 25%,
+      rgb(10 27 43 / 15%) 60%,
+      rgb(10 27 43 / 38%) 100%
+    ),
+    linear-gradient(to top, rgb(10 27 43 / 45%), transparent 45%);
+}
+
+/* ==========================================
+   SNOWFALL
+========================================== */
+
+.fc-residential-hero .fc-snowfall {
+  z-index: 1;
+  opacity: 0.65;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.fc-residential-layout {
+  position: relative;
+  z-index: 3;
+
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 300px);
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 48px;
+
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 70px clamp(32px, 5vw, 90px);
+}
+
+/* ==========================================
+   LEFT COLUMN
+========================================== */
+
+.fc-residential-copy {
+  min-width: 0;
+}
+
+.fc-residential-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #e2efff;
+
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.fc-residential-subtitle img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.fc-residential-title {
+  margin-top: 24px;
+
+  color: #ffffff;
+
+  font-size: clamp(38px, 4.2vw, 66px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+
+  text-wrap: balance;
+}
+
+.fc-residential-description {
+  max-width: 450px;
+  margin-top: 28px;
+
+  color: #e4edf6;
+
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.fc-residential-description span {
+  color: inherit;
+}
+
+/* ==========================================
+   PROBLEM SLIDER
+========================================== */
+
+.fc-residential-problems {
+  min-width: 0;
+  width: 100%;
+}
+
+.fc-problem-slider {
+  width: 100%;
+
+  --card-height: 210px;
+  --card-gap: 12px;
+}
+
+/* ==========================================
+   SLIDER NAVIGATION
+========================================== */
+
+.fc-problem-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 16px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #ffffff;
+}
+
+/* ==========================================
+   SLIDER ARROWS
+========================================== */
+
+.fc-problem-arrows {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.fc-problem-arrows button {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+
+  background: #ffffff15;
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.fc-problem-arrows button:hover {
+  background: #ffffff40;
+  border-color: #ffffff;
+}
+
+.fc-problem-arrows button svg {
+  display: block;
+
+  width: 14px;
+  height: 14px;
+
+  flex-shrink: 0;
+  stroke-width: 1.5;
+}
+
+/* ==========================================
+   PROBLEM CARDS — STABLE HEIGHT
+========================================== */
+
+.fc-problem-cards {
+  display: grid;
+
+  grid-template-rows: repeat(2, var(--card-height));
+  gap: var(--card-gap);
+
+  animation: fc-problem-appear 0.4s ease-out both;
+}
+
+.fc-problem-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: var(--card-height);
+
+  min-width: 0;
+  min-height: 0;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  padding: 9px;
+
+  border: 1px solid #ffffff80;
+  border-radius: 16px;
+
+  background: #ffffffef;
+
+  text-decoration: none;
+
+  box-shadow: 0 8px 25px #00000018;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.fc-problem-card:hover {
+  background: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 12px 30px #00000025;
+}
+
+/* ==========================================
+   CARD IMAGE
+========================================== */
+
+.fc-problem-image {
+  position: relative;
+
+  width: 100%;
+  height: 105px;
+
+  flex-shrink: 0;
+  overflow: hidden;
+
+  border-radius: 9px;
+}
+
+.fc-problem-image img {
+  object-fit: cover;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.fc-problem-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 10px 5px 5px;
+}
+
+.fc-problem-content h3 {
+  margin: 0;
+
+  min-height: 40px;
+
+  color: #172031;
+
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 20px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   CARD LINK
+========================================== */
+
+.fc-problem-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: auto;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+
+  color: #176f9f;
+}
+
+.fc-problem-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  transition: transform 0.25s ease;
+}
+
+.fc-problem-card:hover .fc-problem-link svg {
+  transform: translate(2px, 2px);
+}
+
+/* ==========================================
+   SMOOTH PAGE TRANSITION
+========================================== */
+
+@keyframes fc-problem-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.fc-problem-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.fc-problem-pagination button {
+  position: relative;
+
+  width: 26px;
+  height: 24px;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.fc-problem-pagination button::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 6px;
+  height: 6px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 20px;
+  background: #ffffff60;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.fc-problem-pagination button.is-active::after {
+  width: 24px;
+  background: #ffffff;
+}
+
+/* ==========================================
+   KEYBOARD FOCUS
+========================================== */
+
+.fc-problem-card:focus-visible,
+.fc-problem-slider button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .fc-residential-hero {
+    margin: 0;
+    min-height: 600px;
+
+    border-radius: 0 0 30px 30px;
+  }
+
+  .fc-residential-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    padding: 60px 32px;
+  }
+
+  .fc-residential-copy {
+    max-width: 550px;
+  }
+
+  .fc-residential-problems {
+    display: none;
+  }
+
+  .fc-residential-title {
+    font-size: clamp(36px, 6vw, 54px);
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 639px) {
+  .fc-residential-hero {
+    min-height: 0;
+
+    display: block;
+    padding-top: 220px;
+
+    border-radius: 0 0 24px 24px;
+  }
+
+  .fc-residential-background {
+    bottom: auto;
+    height: 340px;
+  }
+
+  .fc-residential-overlay {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 45%,
+      #172f4620 60%,
+      #172f4680 75%,
+      #172f46 100%
+    );
+  }
+
+  .fc-residential-layout {
+    padding: 24px 24px 50px;
+    gap: 0;
+  }
+
+  .fc-residential-subtitle {
+    font-size: 13px;
+  }
+
+  .fc-residential-title {
+    font-size: clamp(32px, 8vw, 42px);
+    margin-top: 18px;
+  }
+
+  .fc-residential-description {
+    font-size: 15px;
+    margin-top: 20px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-problem-cards {
+    animation: none;
+  }
+
+  .fc-problem-card,
+  .fc-problem-arrows button,
+  .fc-problem-link svg,
+  .fc-problem-pagination button::after {
+    transition: none;
+  }
+
+  .fc-problem-card:hover,
+  .fc-problem-card:hover .fc-problem-link svg {
+    transform: none;
+  }
+}

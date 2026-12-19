@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 
+import { seasonal } from "./config/seasonal";
+
 import Hero from "./components/Hero";
+import HeroChristmasResidential from "./components/HeroChristmasResidential";
 import Marquee from "./components/Marquee";
 import Features from "./components/Features";
-import PpuTypes from "./components/PpuTypes";
+
+import PpuTypes, { sprayPpu, pourPpu } from "./components/PpuTypes";
+
+import PpuTypesChristmas from "./components/PpuTypesChristmas";
 import HowToChoosePpu from "./components/HowToChoosePpu";
 import InsulationComparison from "./components/InsulationComparison";
 import HowWeWork from "./components/HowWeWork";
 import StatsSection from "./components/Stats";
 import Solving from "./components/Solving";
 import Approach from "./components/Approach";
+import ApproachChristmas from "./components/ApproachChristmas";
 import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 
@@ -25,6 +32,8 @@ import {
   residentialApproach,
   residentialFAQ,
   residentialSolving,
+  residentialChristmasMarquee,
+  residentialChristmasHero,
 } from "./data/residential";
 
 // ==========================================
@@ -184,6 +193,8 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
+      {/* STRUCTURED DATA */}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -192,30 +203,93 @@ export default function Home() {
       />
 
       <div>
-        <Marquee items={residentialMarquee} />
+        {/* ==========================================
+            MARQUEE — SEASONAL
+        ========================================== */}
 
-        <Hero {...residentialHero} />
+        <Marquee
+          items={
+            seasonal.christmas
+              ? residentialChristmasMarquee
+              : residentialMarquee
+          }
+        />
+
+        {/* ==========================================
+            HERO — SEASONAL
+        ========================================== */}
+
+        {seasonal.christmas ? (
+          <HeroChristmasResidential
+            {...residentialChristmasHero}
+            posts={residentialSolving.posts}
+          />
+        ) : (
+          <Hero {...residentialHero} />
+        )}
+
+        {/* FEATURES */}
 
         <Features
           title={residentialFeaturesTitle}
           features={residentialFeatures}
         />
 
-        <PpuTypes />
+        {/* ==========================================
+            PPU TYPES — SEASONAL
+        ========================================== */}
 
-        <HowToChoosePpu {...residentialHowToChoosePpu} />
+        {seasonal.christmas ? (
+          <PpuTypesChristmas rows={[...sprayPpu, ...pourPpu]} />
+        ) : (
+          <PpuTypes />
+        )}
+
+        {/* HOW TO CHOOSE PPU */}
+
+        <HowToChoosePpu
+          {...residentialHowToChoosePpu}
+          {...(seasonal.christmas
+            ? {
+                imageSrc: "/christmas/residential-choose-ppu-christmas.webp",
+                imageAlt: "Напилення пінополіуретану в мансарді взимку",
+              }
+            : {})}
+        />
+
+        {/* INSULATION COMPARISON */}
 
         <InsulationComparison {...residentialInsulationComparison} />
 
+        {/* HOW WE WORK */}
+
         <HowWeWork {...residentialHowWeWork} />
+
+        {/* STATS */}
 
         <StatsSection stats={residentialStats} />
 
+        {/* SOLVING */}
+
         <Solving {...residentialSolving} />
 
-        <Approach {...residentialApproach} />
+        {/* APPROACH */}
+
+        {seasonal.christmas ? (
+          <ApproachChristmas
+            {...residentialApproach}
+            imageSrc="/christmas/residential-approach-christmas.webp"
+            imageAlt="Затишний будинок з різдвяною ялинкою та зимовим краєвидом"
+          />
+        ) : (
+          <Approach {...residentialApproach} />
+        )}
+
+        {/* FAQ */}
 
         <FAQ {...residentialFAQ} />
+
+        {/* CONTACT */}
 
         <Contact />
       </div>

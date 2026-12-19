@@ -389,10 +389,6 @@ export const businessObjectTypes = [
 // SOLVING
 // ==========================================
 
-// ==========================================
-// SOLVING
-// ==========================================
-
 export const businessSolving = {
   description:
     "6 поширених проблем промислових та комерційних приміщень, які допомагає вирішити утеплення ППУ.",
@@ -411,7 +407,7 @@ export const businessSolving = {
       title:
         "Значні тепловтрати на великих площах збільшують витрати підприємства на опалення та енергоресурси.",
       description: "Зменшення тепловтрат та витрат на енергоресурси.",
-      imageUrl: "/solving-b/business-heating.webp",
+      imageUrl: "/solving-b/01-heating-costs.webp",
     },
     {
       id: 2,
@@ -419,7 +415,7 @@ export const businessSolving = {
       title:
         "Металева покрівля сильно нагрівається влітку, підвищуючи температуру всередині приміщення.",
       description: "Зменшення нагрівання приміщень через покрівлю.",
-      imageUrl: "/solving-b/business-overheating.webp",
+      imageUrl: "/solving-b/02-overheating.webp",
     },
     {
       id: 3,
@@ -428,7 +424,7 @@ export const businessSolving = {
         "Перепади температур спричиняють утворення конденсату на металевих конструкціях.",
       description:
         "Підбір утеплення для зменшення ризику утворення конденсату.",
-      imageUrl: "/solving-b/business-condensation.webp",
+      imageUrl: "/solving-b/03-condensation.webp",
     },
     {
       id: 4,
@@ -436,7 +432,7 @@ export const businessSolving = {
       title:
         "Стара теплоізоляція поступово втрачає ефективність та потребує відновлення.",
       description: "Оновлення теплоізоляції з урахуванням стану конструкцій.",
-      imageUrl: "/solving-b/business-old-insulation.webp",
+      imageUrl: "/solving-b/04-worn-insulation.webp",
     },
     {
       id: 5,
@@ -444,7 +440,7 @@ export const businessSolving = {
       title:
         "Недостатня теплоізоляція покрівлі, стін та стиків конструкцій призводить до втрат тепла.",
       description: "Створення суцільного теплоізоляційного шару.",
-      imageUrl: "/solving-b/business-heat-loss.webp",
+      imageUrl: "/solving-b/05-heat-loss.webp",
     },
     {
       id: 6,
@@ -452,7 +448,7 @@ export const businessSolving = {
       title:
         "Утеплення великих об'єктів потребує організації робіт з урахуванням виробничих процесів.",
       description: "Планування робіт з урахуванням діяльності підприємства.",
-      imageUrl: "/solving-b/business-spraying.webp",
+      imageUrl: "/solving-b/06-downtime.webp",
     },
   ],
 };

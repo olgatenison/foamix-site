@@ -1,0 +1,386 @@
+/* ==========================================
+   CHRISTMAS APPROACH
+========================================== */
+
+.fc-approach-section {
+  position: relative;
+  overflow: hidden;
+
+  padding: 80px 0;
+}
+
+.fc-approach-container {
+  width: 100%;
+  max-width: 80rem;
+
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================
+   CENTERED HEADER
+========================================== */
+
+.fc-approach-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+
+  margin-bottom: 48px;
+
+  text-align: center;
+}
+
+.fc-approach-header h2 {
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+
+  color: #172031;
+
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+
+  text-align: center;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.fc-approach-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: stretch;
+  gap: 32px;
+}
+
+/* ==========================================
+   CHRISTMAS PHOTO
+========================================== */
+
+.fc-approach-photo {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 520px;
+
+  overflow: hidden;
+
+  border-radius: 40px;
+  background: #e8f2fc;
+
+  box-shadow: 0 1px 3px #00000012;
+}
+
+.fc-approach-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================
+   RIGHT COLUMN
+========================================== */
+
+.fc-approach-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+/* ==========================================
+   STEPS GRID
+========================================== */
+
+.fc-approach-steps {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+
+  align-items: stretch;
+  gap: 16px;
+
+  flex: 1;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* ==========================================
+   STEP CARD — FOAMIX STYLE
+========================================== */
+
+.fc-approach-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 0;
+  border-radius: 24px;
+
+  background: var(--color-blue-50, #eff6ff);
+
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+
+  transition: box-shadow 0.25s ease;
+}
+
+.fc-approach-card:hover {
+  box-shadow: 0 5px 16px rgb(23 47 70 / 8%);
+}
+
+/* ==========================================
+   STEP NUMBER
+========================================== */
+
+.fc-approach-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  margin-bottom: 14px;
+
+  border-radius: 50%;
+
+  background: var(--blue);
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   CARD TITLE
+========================================== */
+
+.fc-approach-card h3 {
+  margin: 0;
+
+  color: #172031;
+
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   CARD BULLETS
+========================================== */
+
+.fc-approach-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+
+  border-top: 1px solid #d1d5db;
+
+  list-style: none;
+}
+
+.fc-approach-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  min-width: 0;
+
+  color: #475569;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fc-approach-bullets li span {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   CHECK ICONS
+========================================== */
+
+.fc-approach-bullets li svg {
+  display: block;
+
+  width: 16px;
+  height: 16px;
+
+  min-width: 16px;
+  max-width: 16px;
+
+  flex: 0 0 16px;
+
+  margin-top: 3px;
+
+  color: var(--blue);
+
+  stroke-width: 1.8;
+}
+
+/* ==========================================
+   CENTERED DESCRIPTION + CTA
+========================================== */
+
+.fc-approach-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 800px;
+
+  margin: 0 auto;
+  padding-top: 40px;
+
+  text-align: center;
+}
+
+.fc-approach-footer p {
+  margin: 0;
+
+  color: #475569;
+
+  font-size: 16px;
+  line-height: 1.75;
+
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* CTA BUTTON */
+
+.fc-approach-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin-top: 28px;
+}
+
+.fc-approach-cta a,
+.fc-approach-cta button {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .fc-approach-section {
+    padding: 56px 0;
+  }
+
+  .fc-approach-header {
+    margin-bottom: 32px;
+  }
+
+  .fc-approach-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+  }
+
+  .fc-approach-photo {
+    min-height: 0;
+    height: 420px;
+
+    border-radius: 32px;
+  }
+
+  .fc-approach-footer {
+    padding-top: 32px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 639px) {
+  .fc-approach-section {
+    padding: 40px 0;
+  }
+
+  .fc-approach-header {
+    margin-bottom: 24px;
+  }
+
+  .fc-approach-header h2 {
+    font-size: 36px;
+    text-wrap: balance;
+  }
+
+  .fc-approach-photo {
+    height: 340px;
+
+    border-radius: 24px;
+  }
+
+  .fc-approach-steps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+
+    gap: 12px;
+  }
+
+  .fc-approach-card {
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+
+  .fc-approach-footer {
+    padding-top: 28px;
+  }
+
+  .fc-approach-footer p {
+    font-size: 15px;
+  }
+
+  .fc-approach-cta {
+    margin-top: 24px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-approach-card {
+    transition: none;
+  }
+}

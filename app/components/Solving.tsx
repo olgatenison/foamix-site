@@ -112,7 +112,7 @@ export default function Solving({
   if (!featured) return null;
 
   return (
-    <section className="py-10 md:py-20">
+    <section id="solving" className="py-10 md:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* SECTION TITLE */}
 

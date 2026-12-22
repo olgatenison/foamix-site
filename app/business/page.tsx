@@ -6,9 +6,9 @@ import PpuTypesBusiness from "../components/PpuTypesBusiness";
 import HowToChoosePpu from "../components/HowToChoosePpu";
 import InsulationComparison from "../components/InsulationComparison";
 import HowWeWork from "../components/HowWeWork";
-import StatsSection from "../components/Stats";
+// import StatsSection from "../components/Stats";
 import Solving from "../components/Solving";
-import Approach from "../components/Approach";
+import ApproachBusiness from "../components/ApproachBusiness";
 import FAQ from "../components/FAQ";
 import ContactBusiness from "../components/ContactBusiness";
 import ContactChristmasDecor from "../components/ContactChristmasDecor";
@@ -24,7 +24,7 @@ import {
   businessHowToChoosePpu,
   businessInsulationComparison,
   businessHowWeWork,
-  businessStats,
+  // businessStats,
   businessSolving,
   businessApproach,
   businessFAQ,
@@ -205,7 +205,7 @@ export default function Business() {
         {seasonal.christmas ? (
           <HeroChristmas
             {...businessHero}
-            imageSrc="/christmas/business-hero-christmas.webp"
+            imageSrc="/christmas/business-hero-1200.webp"
             imageAlt="Промисловий склад взимку"
             imagePosition="object-center"
           />
@@ -223,17 +223,21 @@ export default function Business() {
 
         <HowWeWork {...businessHowWeWork} />
 
-        <StatsSection stats={businessStats} />
+        {/* <StatsSection stats={businessStats} /> */}
 
         <Solving {...businessSolving} />
 
-        <Approach
+        {/* <Approach
           {...businessApproach}
           imageSrc={
             seasonal.christmas
               ? "/christmas/business-approach-christmas.webp"
               : businessApproach.imageSrc
           }
+        /> */}
+        <ApproachBusiness
+          description={businessApproach.description}
+          steps={businessApproach.steps}
         />
 
         <FAQ {...businessFAQ} />

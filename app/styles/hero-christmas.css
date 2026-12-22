@@ -167,7 +167,7 @@
 .fc-badge {
   position: absolute;
 
-  top: 50%;
+  top: 27%;
   right: -9%;
 
   transform: translateY(-50%);
@@ -414,7 +414,9 @@
   .fc-badge {
     width: 220px;
 
-    right: 0;
+    left: 0;
+    right: auto;
+
     top: auto;
     bottom: -6px;
 

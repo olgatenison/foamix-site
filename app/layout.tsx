@@ -8,6 +8,7 @@ import "./styles/hero-christmas.css";
 import "./styles/hero-residential-christmas.css";
 import "./styles/ppu-christmas.css";
 import "./styles/approach-christmas.css";
+import "./styles/approach-business.css";
 import { seasonal } from "./config/seasonal";
 
 import Header from "./components/Header";

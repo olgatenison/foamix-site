@@ -30,11 +30,11 @@ export default function InsulationComparison({
             тепло краще?
           </h2>
         </div>
-        <div className="flex justify-center items-end border-b border-gray-200 pb-6 lg:flex-row flex-col gap-10">
-          <h3 className="text-4xl font-semibold tracking-tight text-gray-900 text-balance lg:max-w-[320px] mx-auto">
+        <div className="flex justify-center items-end border-b border-gray-200 pb-6 lg:flex-row flex-col gap-3 lg:gap-10">
+          <h3 className="text-2xl lg:text-4xl font-semibold tracking-tight text-gray-900 text-balance lg:max-w-[320px] mx-auto">
             Порівняння теплопровідності утеплювачів
           </h3>
-          <p className="mt-8 text-balance text-lg font-medium text-gray-500 max-w-xl mx-auto">
+          <p className="mt-3 lg:mt-8 text-balance text-lg font-medium text-gray-500 max-w-xl mx-auto">
             {description}
           </p>
         </div>

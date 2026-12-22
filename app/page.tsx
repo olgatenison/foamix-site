@@ -13,7 +13,7 @@ import PpuTypesChristmas from "./components/PpuTypesChristmas";
 import HowToChoosePpu from "./components/HowToChoosePpu";
 import InsulationComparison from "./components/InsulationComparison";
 import HowWeWork from "./components/HowWeWork";
-import StatsSection from "./components/Stats";
+// import StatsSection from "./components/Stats";
 import Solving from "./components/Solving";
 import Approach from "./components/Approach";
 import ApproachChristmas from "./components/ApproachChristmas";
@@ -28,7 +28,7 @@ import {
   residentialHowToChoosePpu,
   residentialInsulationComparison,
   residentialHowWeWork,
-  residentialStats,
+  // residentialStats,
   residentialApproach,
   residentialFAQ,
   residentialSolving,
@@ -267,7 +267,7 @@ export default function Home() {
 
         {/* STATS */}
 
-        <StatsSection stats={residentialStats} />
+        {/* <StatsSection stats={residentialStats} /> */}
 
         {/* SOLVING */}
 
